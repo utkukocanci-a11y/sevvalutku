@@ -1,0 +1,308 @@
+# Sample w<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Şevval için küçücük bir sürpriz 💫</title>
+  <meta name="description" content="Şevval için Utku'dan küçük bir dijital sürpriz" />
+    <style>
+    :root{
+      --bg-start:#0f172a; /* slate-900 */
+      --bg-end:#1e293b;   /* slate-800 */
+      --accent:#f472b6;   /* pink-400 */
+      --accent-2:#a78bfa; /* violet-400 */
+      --card-bg:rgba(255,255,255,0.08);
+      --text:#e5e7eb;     /* gray-200 */
+      --muted:#cbd5e1;    /* slate-300 */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 20% 10%, rgba(244,114,182,.15), transparent),
+                  radial-gradient(1000px 700px at 80% 20%, rgba(167,139,250,.12), transparent),
+                  linear-gradient(120deg,var(--bg-start),var(--bg-end));
+      overflow-x:hidden;
+    }
+    .wrapper{max-width:980px;margin:0 auto;padding:32px 20px 120px;position:relative}
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px
+    }
+    .badge{font-size:12px;letter-spacing:.06em;padding:6px 10px;border:1px solid rgba(255,255,255,.15);border-radius:999px;color:var(--muted)}
+
+    .hero{position:relative;border:1px solid rgba(255,255,255,.12);background:var(--card-bg);backdrop-filter: blur(10px);-webkit-backdrop-filter: blur(10px);
+      padding:26px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .title{font-size:36px;line-height:1.1;margin:6px 0 10px}
+    .subtitle{font-size:16px;color:var(--muted);margin:0 0 16px}
+
+    .hero-card{display:grid;grid-template-columns: 1.1fr .9fr;gap:22px;align-items:center}
+    @media (max-width:820px){.hero-card{grid-template-columns:1fr}}
+
+    .photo{
+      position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);
+    }
+    .photo img{width:100%;display:block;object-fit:cover;aspect-ratio:4/5;filter:saturate(1.08) contrast(1.03)}
+
+    .note{font-size:18px;line-height:1.55}
+    .highlight{background:linear-gradient(transparent 60%, rgba(244,114,182,.25) 60%);}    
+
+    .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .btn{cursor:pointer;border:none;padding:12px 16px;border-radius:14px;font-weight:600;transition:.2s transform, .2s opacity;}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b1020}
+    .btn-ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.2)}
+    .btn:hover{transform: translateY(-2px)}
+
+    section{margin-top:34px}
+    .section-title{font-size:22px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
+
+    .grid{
+      display:grid;grid-template-columns: repeat(3, 1fr);gap:14px
+    }
+    @media (max-width:820px){.grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:520px){.grid{grid-template-columns:1fr}}
+
+    .card{background:var(--card-bg);border:1px solid rgba(255,255,255,.1);padding:18px;border-radius:18px}
+    .quote{font-size:17px;line-height:1.6}
+
+    .gallery img{width:100%;height:100%;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.12)}
+    .gallery .item{aspect-ratio:1/1;position:relative;overflow:hidden}
+
+    footer{margin-top:40px;text-align:center;color:var(--muted);font-size:14px;opacity:.9}
+
+
+    .hearts{position:fixed;left:0;top:0;pointer-events:none;width:100%;height:100%;z-index:0}
+    .hero, section, header, footer{position:relative;z-index:1}
+  </style>
+</head>
+<body>
+  <canvas id="hearts" class="hearts"></canvas>
+
+  <div class="wrapper">
+    <header>
+      <span class="badge">Utku → Şevval</span>
+      <span class="badge">Bugün kötü bir günse… biraz ışık 💛</span>
+    </header>
+
+    <div class="hero">
+      <div class="hero-card">
+        <div>
+          <h1 class="title">Şevval, <span class="highlight">iyi ki varsın</span> 💫</h1>
+          <p class="subtitle">Küçük bir sayfa… büyük bir gülümseme olsun istedim.</p>
+          <p class="note">
+            Bugün yorulmuş olabilirsin. Ama bil ki, <strong>benim en sevdiğim yer</strong> hâlâ senin gülüşünün yanı. 
+            Ne olursa olsun, içimde senin için hep <em>iyi bir yer</em> saklı. 
+            <!-- İstersen bu metni özgürce değiştir: daha özel bir cümle yaz -->
+          </p>
+          <div class="btns">
+            <button id="playBtn" class="btn btn-primary">Müziği Başlat ▶︎</button>
+            <a href="#galeri" class="btn btn-ghost">Anılarımıza bak</a>
+          </div>
+        </div>
+        <div class="photo">
+          <!-- FOTOĞRAFINI BURAYA KOY: assets/sevval.jpg -->
+          <img src="assets/sevval.jpg" alt="Şevval'in fotoğrafı" />
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2 class="section-title">Üç küçük not</h2>
+      <div class="grid">
+        <div class="card"><p class="quote">“Sen gülünce, gündüz oluyor.”</p></div>
+        <div class="card"><p class="quote">“Zor günlerde bile, seni düşününce içim ferahlıyor.”</p></div>
+        <div class="card"><p class="quote">“Yan yana olalım ya da olmayalım; kalbimde yerin hep aynı.”</p></div>
+      </div>
+    </section>
+
+    <section id="galeri">
+      <h2 class="section-title">Küçük bir galeri</h2>
+      <div class="grid gallery">
+        <!-- FOTOĞRAFLARINI BURAYA KOY: assets/photo1.jpg ... photo6.jpg -->
+        <div class="item"><img src="assets/photo1.jpg" alt="Anı 1" /></div>
+        <div class="item"><img src="assets/photo2.jpg" alt="Anı 2" /></div>
+        <div class="item"><img src="assets/photo3.jpg" alt="Anı 3" /></div>
+        <div class="item"><img src="assets/photo4.jpg" alt="Anı 4" /></div>
+        <div class="item"><img src="assets/photo5.jpg" alt="Anı 5" /></div>
+        <div class="item"><img src="assets/photo6.jpg" alt="Anı 6" /></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>“Hangi fırtına gelirse gelsin, biz sakin kalmayı öğreniriz.” — Utku</p>
+    </footer>
+  </div>
+
+    <audio id="song" preload="auto" src="assets/our-song.mp3"></audio>
+
+  <script>
+    
+    const audio = document.getElementById('song');
+    const playBtn = document.getElementById('playBtn');
+    let isPlaying = false;
+
+    playBtn?.addEventListener('click', async () => {
+      try{
+        if(!isPlaying){
+          await audio.play();
+          isPlaying = true;
+          playBtn.textContent = 'Duraklat ▌▌';
+        }else{
+          audio.pause();
+          isPlaying = false;
+          playBtn.textContent = 'Müziği Başlat ▶︎';
+        }
+      }catch(e){
+        console.warn('Otomatik çalma engellenmiş olabilir:', e);
+      }
+    });
+
+        const canvas = document.getElementById('hearts');
+    const ctx = canvas.getContext('2d');
+    let W, H; let hearts = [];
+    function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize); resize();
+
+    function spawnHeart(){
+      hearts.push({
+        x: Math.random()*W,
+        y: H + 20,
+        size: 8 + Math.random()*16,
+        speed: 20 + Math.random()*40,
+        drift: -0.5 + Math.random(),
+        alpha: 0.6 + Math.random()*0.4,
+        hue: Math.random() > .5 ? 320 : 275 // pembe/mor tonlar
+      });
+      if(hearts.length>60) hearts.shift();
+    }
+    setInterval(spawnHeart, 300);
+
+    function drawHeart(x,y,size,hue,alpha){
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(size/20,size/20);
+      ctx.fillStyle = `hsla(${hue},80%,70%,${alpha})`;
+      ctx.beginPath();
+      ctx.moveTo(10,17);
+      ctx.bezierCurveTo(10,15,5,12,5,8);
+      ctx.bezierCurveTo(5,5,7,3,10,3);
+      ctx.bezierCurveTo(12,3,14,4,15,6);
+      ctx.bezierCurveTo(16,4,18,3,20,3);
+      ctx.bezierCurveTo(23,3,25,5,25,8);
+      ctx.bezierCurveTo(25,12,20,15,20,17);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    let last = 0;
+    function tick(ts){
+      const dt = (ts - last)/1000; last = ts;
+      ctx.clearRect(0,0,W,H);
+      for(const h of hearts){
+        h.y -= h.speed*dt;
+        h.x += h.drift;
+        h.alpha -= dt*0.08;
+      }
+      hearts = hearts.filter(h=>h.y>-30 && h.alpha>0);
+      for(const h of hearts){ drawHeart(h.x,h.y,h.size,h.hue,h.alpha); }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
+orkflow for building and deploying a Next.js site to GitHub Pages
+#
+# To get started with Next.js see: https://nextjs.org/docs/getting-started
+#
+name: Deploy Next.js site to Pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["main"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Build job
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Detect package manager
+        id: detect-package-manager
+        run: |
+          if [ -f "${{ github.workspace }}/yarn.lock" ]; then
+            echo "manager=yarn" >> $GITHUB_OUTPUT
+            echo "command=install" >> $GITHUB_OUTPUT
+            echo "runner=yarn" >> $GITHUB_OUTPUT
+            exit 0
+          elif [ -f "${{ github.workspace }}/package.json" ]; then
+            echo "manager=npm" >> $GITHUB_OUTPUT
+            echo "command=ci" >> $GITHUB_OUTPUT
+            echo "runner=npx --no-install" >> $GITHUB_OUTPUT
+            exit 0
+          else
+            echo "Unable to determine package manager"
+            exit 1
+          fi
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: ${{ steps.detect-package-manager.outputs.manager }}
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          # Automatically inject basePath in your Next.js configuration file and disable
+          # server side image optimization (https://nextjs.org/docs/api-reference/next/image#unoptimized).
+          #
+          # You may remove this line if you want to manage the configuration yourself.
+          static_site_generator: next
+      - name: Restore cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .next/cache
+          # Generate a new cache whenever packages or source files change.
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-${{ hashFiles('**.[jt]s', '**.[jt]sx') }}
+          # If source files changed but packages didn't, rebuild from a prior cache.
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
+      - name: Install dependencies
+        run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+      - name: Build with Next.js
+        run: ${{ steps.detect-package-manager.outputs.runner }} next build
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  # Deployment job
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
